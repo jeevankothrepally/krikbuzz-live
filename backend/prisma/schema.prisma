@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  role         String        @default("fan")
+  points       Int           @default(0)
+  predictions  Prediction[]
+  messages     ChatMessage[]
+  createdAt    DateTime      @default(now())
+}
+
+model Match {
+  id          String        @id
+  teamA       String        @default("IND")
+  teamB       String        @default("AUS")
+  innings     Int           @default(1)
+  runs        Int           @default(0)
+  wickets     Int           @default(0)
+  legalBalls  Int           @default(0)
+  status      String        @default("live")
+  balls       Ball[]
+  predictions Prediction[]
+  messages    ChatMessage[]
+}
+
+model Ball {
+  id         String   @id @default(uuid())
+  matchId    String
+  match      Match    @relation(fields: [matchId], references: [id])
+  seq        Int
+  innings    Int
+  overNumber Int
+  ballInOver Int
+  runs       Int
+  isExtra    Boolean  @default(false)
+  extraType  String?
+  isWicket   Boolean  @default(false)
+  batter     String
+  bowler     String
+  commentary String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@unique([matchId, seq])
+  @@index([matchId, seq])
+}
+
+model Prediction {
+  id      String  @id @default(uuid())
+  userId  String
+  user    User    @relation(fields: [userId], references: [id])
+  matchId String
+  match   Match   @relation(fields: [matchId], references: [id])
+  innings Int
+  over    Int
+  bucket  String
+  points  Int?
+  scored  Boolean @default(false)
+
+  @@unique([userId, matchId, innings, over])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  matchId   String
+  match     Match    @relation(fields: [matchId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  userName  String
+  text      String
+  createdAt DateTime @default(now())
+}
