@@ -5,8 +5,8 @@ A mobile-first, real-time cricket match centre featuring sub-second WebSocket sc
 ---
 
 ## Live Links & Test Credentials
-* **Live Web App (Frontend):** `https://<your-app>.vercel.app`
-* **Live API & WebSocket Server (Backend):** `https://<your-service>.onrender.com`
+* **Live Web App (Frontend):** `https://krikbuzz-live-omega-eight.vercel.app/`
+* **Live API & WebSocket Server (Backend):** `https://krikbuzz-live-api-ejaw.onrender.com`
 * **Test Fan Account:**
   * **Email:** `fan@demo.com`
   * **Password:** `password123`
